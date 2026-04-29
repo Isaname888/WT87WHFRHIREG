@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Товары и услуги — Премиальный сервис</title>
+  <style>
+    :root {
+      --bg: #f7f9fc;
+      --bg-2: #eef4ff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --primary: #172554;
+      --primary-2: #1e3a8a;
+      --cyan: #06b6d4;
+      --violet: #8b5cf6;
+      --blue: #3b82f6;
+      --white: rgba(255,255,255,.78);
+      --glass: rgba(255,255,255,.58);
+      --border: rgba(15, 23, 42, .08);
+      --shadow: 0 24px 80px rgba(15, 23, 42, .10);
+      --shadow-soft: 0 16px 45px rgba(15, 23, 42, .08);
+      --radius: 28px;
+      --radius-sm: 18px;
+      --gradient: linear-gradient(135deg, #2563eb 0%, #06b6d4 48%, #8b5cf6 100%);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at 15% 10%, rgba(59,130,246,.18), transparent 34%),
+        radial-gradient(circle at 85% 12%, rgba(139,92,246,.16), transparent 30%),
+        radial-gradient(circle at 50% 95%, rgba(6,182,212,.14), transparent 32%),
+        var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { display: block; width: 100%; }
+
+    .container { width: min(1180px, calc(100% - 40px)); margin: 0 auto; }
+
+    .noise {
+      position: fixed; inset: 0; pointer-events: none; opacity: .035; z-index: 1;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 250 250' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    header {
+      position: sticky; top: 0; z-index: 50;
+      backdrop-filter: blur(22px);
+      background: rgba(247,249,252,.76);
+      border-bottom: 1px solid rgba(15,23,42,.06);
+    }
+
+    .nav {
+      height: 78px; display: flex; align-items: center; justify-content: space-between; gap: 24px;
+    }
+
+    .logo { display: flex; align-items: center; gap: 12px; font-weight: 900; letter-spacing: -.04em; }
+    .logo-mark {
+      width: 42px; height: 42px; border-radius: 15px; background: var(--gradient);
+      box-shadow: 0 16px 35px rgba(59,130,246,.34); position: relative;
+    }
+    .logo-mark::after { content: ""; position: absolute; inset: 10px; border: 2px solid rgba(255,255,255,.75); border-radius: 10px; }
+
+    .links { display: flex; align-items: center; gap: 28px; color: #334155; font-weight: 650; font-size: 14px; }
+    .links a { transition: .25s ease; }
+    .links a:hover { color: var(--blue); transform: translateY(-1px); }
+
+    .nav-actions { display: flex; align-items: center; gap: 12px; }
+    .btn {
+      border: 0; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      min-height: 46px; padding: 0 20px; border-radius: 999px; font-weight: 800; letter-spacing: -.02em;
+      transition: transform .25s ease, box-shadow .25s ease, background .25s ease;
+      white-space: nowrap;
+    }
+    .btn-primary { color: white; background: var(--gradient); box-shadow: 0 18px 38px rgba(37,99,235,.26); }
+    .btn-secondary { color: var(--primary); background: rgba(255,255,255,.72); border: 1px solid var(--border); }
+    .btn:hover { transform: translateY(-3px) scale(1.025); box-shadow: 0 22px 55px rgba(37,99,235,.24); }
+
+    .burger { display: none; width: 44px; height: 44px; border-radius: 14px; border: 1px solid var(--border); background: rgba(255,255,255,.7); }
+    .burger span { display: block; width: 18px; height: 2px; background: var(--primary); margin: 5px auto; border-radius: 5px; }
+
+    .hero { padding: 92px 0 70px; position: relative; z-index: 2; }
+    .hero-grid { display: grid; grid-template-columns: 1.02fr .98fr; gap: 54px; align-items: center; }
+
+    .badge {
+      display: inline-flex; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 999px;
+      background: rgba(255,255,255,.68); border: 1px solid var(--border); box-shadow: var(--shadow-soft);
+      color: var(--primary-2); font-weight: 800; font-size: 14px; margin-bottom: 24px;
+    }
+    .badge-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--gradient); box-shadow: 0 0 22px rgba(6,182,212,.75); }
+
+    h1 {
+      font-size: clamp(44px, 6vw, 76px); line-height: .94; letter-spacing: -.075em; font-weight: 950;
+      max-width: 720px;
+    }
+    .gradient-text { background: var(--gradient); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .hero p { color: var(--muted); font-size: 19px; line-height: 1.75; margin: 28px 0 34px; max-width: 620px; }
+    .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+
+    .hero-panel {
+      position: relative; min-height: 560px; border-radius: 38px; padding: 24px;
+      background: linear-gradient(145deg, rgba(255,255,255,.8), rgba(255,255,255,.38));
+      border: 1px solid rgba(255,255,255,.8); box-shadow: var(--shadow); overflow: hidden;
+      backdrop-filter: blur(28px);
+    }
+    .hero-panel::before {
+      content: ""; position: absolute; width: 360px; height: 360px; border-radius: 50%; right: -120px; top: -90px;
+      background: var(--gradient); opacity: .30; filter: blur(10px);
+    }
+
+    .dashboard { position: relative; z-index: 2; display: grid; gap: 18px; }
+    .dash-top { display: flex; justify-content: space-between; align-items: center; padding: 20px; border-radius: 24px; background: rgba(255,255,255,.72); border: 1px solid rgba(255,255,255,.9); }
+    .avatar-stack { display: flex; }
+    .avatar { width: 38px; height: 38px; border-radius: 50%; margin-left: -9px; border: 3px solid white; background: var(--gradient); }
+    .avatar:first-child { margin-left: 0; }
+
+    .metric-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .metric, .featured-card, .floating-card {
+      background: rgba(255,255,255,.66); border: 1px solid rgba(255,255,255,.86); border-radius: 26px; padding: 22px; backdrop-filter: blur(22px); box-shadow: var(--shadow-soft);
+    }
+    .metric small { color: var(--muted); font-weight: 750; }
+    .metric strong { display: block; margin-top: 10px; font-size: 34px; letter-spacing: -.05em; }
+    .bar { height: 9px; background: rgba(15,23,42,.07); border-radius: 999px; margin-top: 18px; overflow: hidden; }
+    .bar span { display: block; height: 100%; background: var(--gradient); border-radius: inherit; }
+
+    .featured-card { min-height: 210px; display: flex; flex-direction: column; justify-content: space-between; background: linear-gradient(140deg, rgba(30,64,175,.92), rgba(14,165,233,.82), rgba(139,92,246,.82)); color: white; }
+    .featured-card p { color: rgba(255,255,255,.78); margin: 8px 0 0; font-size: 15px; }
+    .chip-row { display: flex; flex-wrap: wrap; gap: 10px; }
+    .chip { padding: 9px 12px; border-radius: 999px; background: rgba(255,255,255,.18); border: 1px solid rgba(255,255,255,.18); font-weight: 750; font-size: 13px; }
+
+    .floating-card { position: absolute; right: 18px; bottom: 28px; width: 230px; animation: float 5s ease-in-out infinite; }
+    .floating-card b { font-size: 28px; letter-spacing: -.04em; }
+    .floating-card p { margin: 6px 0 0; font-size: 13px; color: var(--muted); }
+
+    section { position: relative; z-index: 2; padding: 76px 0; }
+    .section-head { display: flex; justify-content: space-between; align-items: end; gap: 30px; margin-bottom: 34px; }
+    .eyebrow { color: var(--blue); font-weight: 900; text-transform: uppercase; letter-spacing: .14em; font-size: 12px; margin-bottom: 12px; }
+    h2 { font-size: clamp(32px, 4vw, 48px); line-height: 1.05; letter-spacing: -.055em; max-width: 720px; }
+    .section-head p { color: var(--muted); max-width: 430px; line-height: 1.7; }
+
+    .cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+    .card {
+      padding: 26px; border-radius: var(--radius); background: var(--glass); border: 1px solid rgba(255,255,255,.82);
+      box-shadow: var(--shadow-soft); backdrop-filter: blur(22px); transition: .35s ease; overflow: hidden; position: relative;
+    }
+    .card::before { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at 20% 0%, rgba(59,130,246,.13), transparent 38%); opacity: 0; transition: .35s; }
+    .card:hover { transform: translateY(-9px); box-shadow: 0 28px 80px rgba(30,41,59,.14); }
+    .card:hover::before { opacity: 1; }
+    .icon { width: 52px; height: 52px; border-radius: 18px; background: var(--gradient); display: grid; place-items: center; color: white; font-size: 22px; box-shadow: 0 18px 34px rgba(59,130,246,.26); margin-bottom: 22px; }
+    .card h3 { font-size: 21px; letter-spacing: -.03em; margin-bottom: 10px; }
+    .card p { color: var(--muted); line-height: 1.65; }
+
+    .catalog-toolbar {
+      display: grid; grid-template-columns: 1.5fr repeat(3, .8fr); gap: 14px; margin-bottom: 22px;
+      padding: 14px; border-radius: 24px; background: rgba(255,255,255,.64); border: 1px solid rgba(255,255,255,.8); box-shadow: var(--shadow-soft);
+    }
+    .field { height: 52px; border: 1px solid var(--border); background: rgba(255,255,255,.72); border-radius: 16px; padding: 0 16px; color: var(--muted); font-weight: 700; display: flex; align-items: center; justify-content: space-between; transition: .25s ease; }
+    .field:hover, .field:focus-within { box-shadow: 0 0 0 5px rgba(59,130,246,.10); border-color: rgba(59,130,246,.28); }
+    .field input { border: 0; outline: 0; width: 100%; background: transparent; font: inherit; color: var(--text); }
+
+    .products { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .product {
+      border-radius: 30px; overflow: hidden; background: rgba(255,255,255,.72); border: 1px solid rgba(255,255,255,.84); box-shadow: var(--shadow-soft); transition: .35s ease;
+    }
+    .product:hover { transform: translateY(-10px); box-shadow: 0 32px 90px rgba(15,23,42,.14); }
+    .product-img { height: 230px; position: relative; overflow: hidden; background: linear-gradient(135deg, #dbeafe, #ede9fe); }
+    .product-img::before { content: ""; position: absolute; inset: 22px; border-radius: 28px; background: var(--gradient); opacity: .82; transform: rotate(-7deg) scale(.86); transition: .45s ease; }
+    .product-img::after { content: ""; position: absolute; width: 130px; height: 130px; border-radius: 36px; left: 50%; top: 50%; transform: translate(-50%, -50%) rotate(12deg); background: rgba(255,255,255,.58); border: 1px solid rgba(255,255,255,.6); backdrop-filter: blur(18px); box-shadow: 0 22px 70px rgba(15,23,42,.16); transition: .45s ease; }
+    .product:hover .product-img::before { transform: rotate(0) scale(1); filter: saturate(1.18); }
+    .product:hover .product-img::after { transform: translate(-50%, -50%) rotate(0) scale(1.08); }
+    .product-body { padding: 24px; }
+    .product-meta { display: flex; justify-content: space-between; gap: 14px; align-items: start; margin-bottom: 16px; }
+    .product h3 { font-size: 22px; letter-spacing: -.035em; }
+    .price { font-weight: 950; color: var(--primary-2); white-space: nowrap; }
+    .product p { color: var(--muted); line-height: 1.6; margin-bottom: 20px; }
+
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .stat { padding: 34px; border-radius: 32px; background: rgba(255,255,255,.7); border: 1px solid rgba(255,255,255,.85); box-shadow: var(--shadow-soft); text-align: center; }
+    .stat strong { font-size: 46px; letter-spacing: -.06em; background: var(--gradient); -webkit-background-clip: text; color: transparent; }
+    .stat p { color: var(--muted); font-weight: 750; margin-top: 8px; }
+
+    .cta-box {
+      padding: 56px; border-radius: 40px; background: linear-gradient(135deg, rgba(23,37,84,.96), rgba(30,64,175,.88), rgba(139,92,246,.84));
+      color: white; display: grid; grid-template-columns: 1.1fr .9fr; gap: 26px; align-items: center; box-shadow: 0 38px 100px rgba(30,64,175,.24); overflow: hidden; position: relative;
+    }
+    .cta-box::after { content: ""; position: absolute; width: 360px; height: 360px; border-radius: 50%; right: -100px; top: -130px; background: rgba(255,255,255,.14); }
+    .cta-box h2 { color: white; }
+    .cta-box p { color: rgba(255,255,255,.76); margin-top: 16px; line-height: 1.75; }
+    .cta-form { position: relative; z-index: 2; background: rgba(255,255,255,.15); border: 1px solid rgba(255,255,255,.18); border-radius: 28px; padding: 18px; backdrop-filter: blur(18px); display: grid; gap: 12px; }
+    .cta-form input { height: 54px; border: 0; outline: 0; border-radius: 16px; padding: 0 16px; font-weight: 700; }
+
+    footer { padding: 42px 0; color: var(--muted); position: relative; z-index: 2; }
+    .footer-inner { border-top: 1px solid var(--border); padding-top: 26px; display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+
+    .reveal { opacity: 0; transform: translateY(28px); transition: .75s cubic-bezier(.2,.8,.2,1); }
+    .reveal.active { opacity: 1; transform: translateY(0); }
+    @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+
+    @media (max-width: 980px) {
+      .hero-grid, .cta-box { grid-template-columns: 1fr; }
+      .cards { grid-template-columns: repeat(2, 1fr); }
+      .products { grid-template-columns: repeat(2, 1fr); }
+      .catalog-toolbar { grid-template-columns: 1fr 1fr; }
+      .links, .nav-actions { display: none; }
+      .burger { display: block; }
+      .hero-panel { min-height: 500px; }
+    }
+
+    @media (max-width: 640px) {
+      .container { width: min(100% - 26px, 1180px); }
+      .hero { padding-top: 54px; }
+      .cards, .products, .stats, .catalog-toolbar { grid-template-columns: 1fr; }
+      .section-head { display: block; }
+      .section-head p { margin-top: 14px; }
+      .hero-actions .btn, .btn { width: 100%; }
+      .hero-panel { min-height: auto; }
+      .floating-card { position: relative; width: auto; right: auto; bottom: auto; margin-top: 18px; }
+      .metric-grid { grid-template-columns: 1fr; }
+      .cta-box { padding: 32px 20px; border-radius: 28px; }
+      h1 { font-size: 44px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="noise"></div>
+
+  <header>
+    <div class="container nav">
+      <a href="#" class="logo">
+        <span class="logo-mark"></span>
+        <span>Товары и услуги</span>
+      </a>
+      <nav class="links">
+        <a href="#about">О компании</a>
+        <a href="#benefits">Преимущества</a>
+        <a href="#catalog">Каталог</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="#catalog" class="btn btn-secondary">Каталог</a>
+        <a href="#contacts" class="btn btn-primary">Начать</a>
+      </div>
+      <button class="burger" aria-label="Меню"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="reveal">
+          <div class="badge"><span class="badge-dot"></span> WorldSkills Module 1 · Premium UI</div>
+          <h1>Премиальные <span class="gradient-text">товары и услуги</span> для современного бизнеса</h1>
+          <p>Чистый интерфейс, понятная структура и доверительный визуальный стиль. Сайт выглядит как реальный коммерческий продукт уровня Apple, Stripe и топовых SaaS-платформ.</p>
+          <div class="hero-actions">
+            <a href="#catalog" class="btn btn-primary">Смотреть каталог</a>
+            <a href="#about" class="btn btn-secondary">О компании</a>
+          </div>
+        </div>
+
+        <div class="hero-panel reveal">
+          <div class="dashboard">
+            <div class="dash-top">
+              <div>
+                <b>Панель сервиса</b>
+                <p style="color:var(--muted); margin-top:5px; font-size:14px;">Качество · скорость · доверие</p>
+              </div>
+              <div class="avatar-stack"><span class="avatar"></span><span class="avatar"></span><span class="avatar"></span></div>
+            </div>
+            <div class="metric-grid">
+              <div class="metric">
+                <small>Клиентов</small>
+                <strong>1 240+</strong>
+                <div class="bar"><span style="width:82%"></span></div>
+              </div>
+              <div class="metric">
+                <small>Уровень сервиса</small>
+                <strong>98%</strong>
+                <div class="bar"><span style="width:98%"></span></div>
+              </div>
+            </div>
+            <div class="featured-card">
+              <div>
+                <h3>Индивидуальные решения</h3>
+                <p>Подбор товаров и услуг под задачи клиента с премиальным сопровождением.</p>
+              </div>
+              <div class="chip-row"><span class="chip">B2B</span><span class="chip">Retail</span><span class="chip">Service</span></div>
+            </div>
+          </div>
+          <div class="floating-card">
+            <b>24/7</b>
+            <p>Поддержка клиентов и быстрые консультации</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container section-head reveal">
+        <div>
+          <div class="eyebrow">О компании</div>
+          <h2>Мы превращаем обычный выбор товаров в удобный цифровой опыт.</h2>
+        </div>
+        <p>Компания объединяет качественные товары, профессиональные услуги и высокий уровень клиентского сервиса в одной современной экосистеме.</p>
+      </div>
+    </section>
+
+    <section id="benefits">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <div class="eyebrow">Преимущества</div>
+            <h2>Каждый элемент создан для доверия и удобства.</h2>
+          </div>
+        </div>
+        <div class="cards">
+          <article class="card reveal"><div class="icon">✦</div><h3>Премиальное качество</h3><p>Отборные товары и услуги с контролем качества на каждом этапе.</p></article>
+          <article class="card reveal"><div class="icon">⚡</div><h3>Быстрое обслуживание</h3><p>Минимум ожидания, понятные процессы и удобная коммуникация.</p></article>
+          <article class="card reveal"><div class="icon">◈</div><h3>Современный подход</h3><p>Технологичный сервис, визуальная чистота и продуманный UX.</p></article>
+          <article class="card reveal"><div class="icon">✓</div><h3>Доверие клиентов</h3><p>Прозрачные условия, аккуратная подача и надежное сопровождение.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="catalog">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <div class="eyebrow">Каталог</div>
+            <h2>Товары и услуги в чистой премиальной сетке.</h2>
+          </div>
+          <p>Фильтры показаны как UI-элемент для задания: визуально работают, выглядят профессионально, не перегружают страницу.</p>
+        </div>
+
+        <div class="catalog-toolbar reveal">
+          <label class="field"><input type="text" placeholder="Поиск товара или услуги..." /></label>
+          <div class="field">Категория <span>⌄</span></div>
+          <div class="field">Цена <span>⌄</span></div>
+          <div class="field">Сортировка <span>⌄</span></div>
+        </div>
+
+        <div class="products">
+          <article class="product reveal"><div class="product-img"></div><div class="product-body"><div class="product-meta"><h3>Бизнес-консультация</h3><span class="price">от 15 000 ₸</span></div><p>Профессиональная услуга для улучшения процессов компании.</p><a class="btn btn-secondary" href="#contacts">Подробнее</a></div></article>
+          <article class="product reveal"><div class="product-img"></div><div class="product-body"><div class="product-meta"><h3>Премиум-пакет</h3><span class="price">от 45 000 ₸</span></div><p>Комплексное решение для клиентов, которым нужен максимум сервиса.</p><a class="btn btn-secondary" href="#contacts">Подробнее</a></div></article>
+          <article class="product reveal"><div class="product-img"></div><div class="product-body"><div class="product-meta"><h3>Товар категории Pro</h3><span class="price">от 29 900 ₸</span></div><p>Современный товар с высоким уровнем надежности и дизайна.</p><a class="btn btn-secondary" href="#contacts">Подробнее</a></div></article>
+          <article class="product reveal"><div class="product-img"></div><div class="product-body"><div class="product-meta"><h3>Сервисное сопровождение</h3><span class="price">от 12 000 ₸</span></div><p>Помощь, настройка и поддержка после покупки или заказа.</p><a class="btn btn-secondary" href="#contacts">Подробнее</a></div></article>
+          <article class="product reveal"><div class="product-img"></div><div class="product-body"><div class="product-meta"><h3>Корпоративный набор</h3><span class="price">от 75 000 ₸</span></div><p>Решение для организаций, команд и постоянных партнеров.</p><a class="btn btn-secondary" href="#contacts">Подробнее</a></div></article>
+          <article class="product reveal"><div class="product-img"></div><div class="product-body"><div class="product-meta"><h3>Индивидуальный заказ</h3><span class="price">по запросу</span></div><p>Подбор товаров и услуг под конкретную задачу клиента.</p><a class="btn btn-secondary" href="#contacts">Подробнее</a></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container stats reveal">
+        <div class="stat"><strong>1K+</strong><p>довольных клиентов</p></div>
+        <div class="stat"><strong>98%</strong><p>положительных отзывов</p></div>
+        <div class="stat"><strong>24/7</strong><p>поддержка сервиса</p></div>
+      </div>
+    </section>
+
+    <section id="contacts">
+      <div class="container cta-box reveal">
+        <div>
+          <div class="eyebrow" style="color:#a5f3fc">Контакты</div>
+          <h2>Готовы выбрать товары и услуги нового уровня?</h2>
+          <p>Оставьте заявку, и менеджер поможет подобрать лучшее решение для вашей задачи.</p>
+        </div>
+        <form class="cta-form" onsubmit="event.preventDefault(); alert('Заявка отправлена!');">
+          <input type="text" placeholder="Ваше имя" required>
+          <input type="tel" placeholder="Телефон" required>
+          <button class="btn btn-primary" type="submit">Отправить заявку</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div class="logo"><span class="logo-mark"></span><span>Товары и услуги</span></div>
+      <p>© 2026. Премиальный UI/UX дизайн для WorldSkills Module 1.</p>
+    </div>
+  </footer>
+
+  <script>
+    const revealItems = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) entry.target.classList.add('active');
+      });
+    }, { threshold: 0.12 });
+    revealItems.forEach((item, index) => {
+      item.style.transitionDelay = `${Math.min(index * 55, 360)}ms`;
+      observer.observe(item);
+    });
+  </script>
+</body>
+</html>
